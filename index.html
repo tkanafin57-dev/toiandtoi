@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Той&Той — Организация свадеб по всему Казахстану</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; background: #faf8f5; color: #1a1a1a; }
+.nav { background: rgba(255,255,255,0.97); border-bottom: 0.5px solid #e0d8cc; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+.nav-logo { font-size: 18px; font-weight: 500; letter-spacing: 0.04em; color: #8b6a4a; }
+.nav-logo span { color: #c4976a; }
+.nav-links { display: flex; gap: 1.6rem; list-style: none; }
+.nav-links a { text-decoration: none; font-size: 13px; color: #555; cursor: pointer; }
+.nav-links a:hover { color: #8b6a4a; }
+.lang-switcher { display: flex; gap: 6px; }
+.lang-btn { padding: 4px 10px; border: 0.5px solid #ccc; border-radius: 4px; font-size: 12px; cursor: pointer; background: transparent; color: #555; }
+.lang-btn.active { background: #8b6a4a; color: #fff; border-color: #8b6a4a; }
+.hero { position: relative; height: 540px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #2a1f14; }
+.hero-bg { position: absolute; inset: 0; }
+.hero-svg { width: 100%; height: 100%; }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+.hero-badge { font-size: 12px; letter-spacing: 0.12em; color: #c4976a; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+.hero-title { font-size: 42px; font-weight: 400; color: #fff; letter-spacing: 0.02em; line-height: 1.2; margin-bottom: 1rem; }
+.hero-title em { font-style: italic; color: #c4976a; }
+.hero-sub { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 2rem; }
+.btn-gold { display: inline-block; padding: 13px 32px; background: #c4976a; color: #fff; border-radius: 2px; font-size: 14px; letter-spacing: 0.05em; cursor: pointer; border: none; }
+.btn-gold:hover { background: #a87d55; }
+.btn-ghost { display: inline-block; padding: 13px 32px; border: 1px solid rgba(255,255,255,0.4); color: #fff; border-radius: 2px; font-size: 14px; letter-spacing: 0.05em; cursor: pointer; background: transparent; margin-left: 10px; }
+.btn-ghost:hover { background: rgba(255,255,255,0.08); }
+.sec { padding: 72px 2rem; max-width: 1100px; margin: 0 auto; }
+.sec-head { text-align: center; margin-bottom: 2.5rem; }
+.sec-label { font-size: 11px; letter-spacing: 0.14em; color: #c4976a; text-transform: uppercase; margin-bottom: 0.4rem; }
+.sec-title { font-size: 26px; font-weight: 400; color: #2a1f14; }
+.divider { width: 40px; height: 1px; background: #c4976a; margin: 0.8rem auto; }
+.styles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+.style-card { border-radius: 3px; overflow: hidden; }
+.style-ill { height: 200px; overflow: hidden; }
+.style-info { padding: 1rem 1.1rem; background: #fff; border: 0.5px solid #e8e0d4; border-top: none; }
+.style-name { font-size: 14px; font-weight: 500; color: #2a1f14; margin-bottom: 3px; }
+.style-desc { font-size: 12px; color: #888; line-height: 1.5; }
+.locs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+.loc-card { background: #fff; border: 0.5px solid #e8e0d4; border-radius: 3px; overflow: hidden; }
+.loc-img { height: 190px; overflow: hidden; }
+.loc-body { padding: 1.1rem; }
+.loc-name { font-size: 15px; font-weight: 500; color: #2a1f14; margin-bottom: 5px; }
+.loc-meta { display: flex; gap: 1rem; font-size: 12px; color: #999; margin-bottom: 8px; }
+.loc-tag { display: inline-block; padding: 3px 10px; background: #f5f0e8; color: #8b6a4a; font-size: 11px; border-radius: 2px; }
+.pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.pkg-card { border: 0.5px solid #e8e0d4; border-radius: 3px; padding: 1.75rem 1.25rem 1.5rem; background: #fff; text-align: center; position: relative; display: flex; flex-direction: column; }
+.pkg-card.feat { border: 1.5px solid #c4976a; }
+.pkg-badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #c4976a; color: #fff; font-size: 11px; letter-spacing: 0.07em; padding: 3px 14px; border-radius: 2px; white-space: nowrap; }
+.pkg-name { font-size: 15px; font-weight: 500; color: #2a1f14; margin-bottom: 0.4rem; }
+.pkg-note { font-size: 11px; color: #aaa; margin-bottom: 0.5rem; }
+.pkg-price { font-size: 22px; font-weight: 400; color: #c4976a; margin: 0.75rem 0; line-height: 1.2; }
+.pkg-price small { font-size: 12px; color: #bbb; display: block; margin-top: 2px; }
+.pkg-feats { list-style: none; text-align: left; margin: 1rem 0 1.25rem; flex: 1; }
+.pkg-feats li { font-size: 12px; color: #666; padding: 5px 0; border-bottom: 0.5px solid #f0ebe0; display: flex; align-items: center; gap: 7px; }
+.pkg-feats li::before { content: '✓'; color: #c4976a; }
+.port-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.port-item { border-radius: 3px; overflow: hidden; }
+.port-item.lg { grid-column: span 2; }
+.rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.rev-card { background: #fff; border: 0.5px solid #e8e0d4; border-radius: 3px; padding: 1.5rem; }
+.rev-stars { color: #c4976a; font-size: 14px; margin-bottom: 0.6rem; letter-spacing: 2px; }
+.rev-text { font-size: 13px; color: #555; line-height: 1.65; margin-bottom: 1rem; font-style: italic; }
+.rev-author { font-size: 13px; font-weight: 500; color: #2a1f14; }
+.rev-date { font-size: 11px; color: #bbb; margin-top: 2px; }
+.about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.about-ill { height: 340px; border-radius: 3px; overflow: hidden; }
+.about-tagline { font-size: 11px; letter-spacing: 0.14em; color: #c4976a; text-transform: uppercase; margin-bottom: 1rem; }
+.about-title { font-size: 26px; font-weight: 400; color: #2a1f14; margin-bottom: 1.25rem; line-height: 1.3; }
+.about-body { font-size: 14px; color: #666; line-height: 1.75; margin-bottom: 1.5rem; }
+.about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.stat { text-align: center; padding: 1rem; background: #faf8f5; border-radius: 3px; }
+.stat-num { font-size: 24px; font-weight: 400; color: #c4976a; }
+.stat-label { font-size: 11px; color: #999; margin-top: 3px; }
+.form-sec { background: #2a1f14; padding: 72px 2rem; }
+.form-inner { max-width: 580px; margin: 0 auto; }
+.form-title { font-size: 26px; font-weight: 400; color: #fff; text-align: center; margin-bottom: 0.4rem; }
+.form-sub { font-size: 14px; color: rgba(255,255,255,0.5); text-align: center; margin-bottom: 2rem; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.f-grp { margin-bottom: 1rem; }
+.f-lbl { display: block; font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 5px; }
+.f-inp { width: 100%; padding: 11px 13px; background: rgba(255,255,255,0.07); border: 0.5px solid rgba(255,255,255,0.18); border-radius: 2px; color: #fff; font-size: 13px; outline: none; font-family: inherit; }
+.f-inp:focus { border-color: #c4976a; }
+.f-inp option { color: #1a1a1a; background: #fff; }
+.f-btn { width: 100%; padding: 14px; background: #c4976a; color: #fff; border: none; border-radius: 2px; font-size: 14px; letter-spacing: 0.05em; cursor: pointer; margin-top: 0.5rem; }
+.f-btn:hover { background: #a87d55; }
+.footer { background: #1a1208; padding: 3rem 2rem 1.5rem; }
+.footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+.footer-brand { font-size: 17px; color: #c4976a; margin-bottom: 0.6rem; }
+.footer-text { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.7; }
+.footer-head { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 7px; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.38); text-decoration: none; }
+.footer-links a:hover { color: #c4976a; }
+.footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 1.25rem; border-top: 0.5px solid rgba(255,255,255,0.07); font-size: 11px; color: rgba(255,255,255,0.2); text-align: center; }
+@media (max-width: 768px) {
+  .pkg-grid { grid-template-columns: 1fr; }
+  .port-grid { grid-template-columns: 1fr 1fr; }
+  .port-item.lg { grid-column: span 1; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .f-row { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .about-wrap { grid-template-columns: 1fr; }
+  .about-ill { height: 220px; }
+  .hero-title { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Той<span>&</span>Той</div>
+  <ul class="nav-links">
+    <li><a href="#styles">Стили</a></li>
+    <li><a href="#locations">Локации</a></li>
+    <li><a href="#packages">Цены</a></li>
+    <li><a href="#portfolio">Портфолио</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contact">Контакт</a></li>
+  </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('kz')">ҚЗ</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <svg class="hero-svg" viewBox="0 0 1200 540" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="1200" height="540" fill="#1e130a"/>
+      <path d="M0 0 Q150 55 300 18 Q450 -8 600 38 Q750 75 900 28 Q1050 -8 1200 45 L1200 0Z" fill="#2d1d10" opacity="0.8"/>
+      <rect x="185" y="288" width="830" height="20" rx="2" fill="#f8f4ee"/>
+      <rect x="185" y="288" width="830" height="3" fill="#e8e0d0"/>
+      <rect x="200" y="308" width="800" height="18" rx="3" fill="#3d2812"/>
+      <rect x="220" y="326" width="12" height="55" fill="#2a1a0a"/>
+      <rect x="580" y="326" width="12" height="55" fill="#2a1a0a"/>
+      <rect x="970" y="326" width="12" height="55" fill="#2a1a0a"/>
+      <rect x="578" y="230" width="4" height="60" fill="#5a3d22"/>
+      <path d="M570 288 Q575 302 580 304 Q585 302 590 288 Q592 278 580 275 Q568 278 570 288Z" fill="#c4976a" opacity="0.9"/>
+      <ellipse cx="580" cy="220" rx="36" ry="27" fill="#9e3a5a" opacity="0.8"/>
+      <ellipse cx="562" cy="228" rx="22" ry="17" fill="#c4617a" opacity="0.7"/>
+      <ellipse cx="598" cy="226" rx="20" ry="15" fill="#c4617a" opacity="0.7"/>
+      <ellipse cx="580" cy="210" rx="13" ry="10" fill="#f0a0b8" opacity="0.8"/>
+      <line x1="460" y1="288" x2="460" y2="250" stroke="#8a6a3a" stroke-width="2"/>
+      <line x1="440" y1="268" x2="480" y2="268" stroke="#8a6a3a" stroke-width="1.5"/>
+      <line x1="450" y1="262" x2="450" y2="254" stroke="#8a6a3a" stroke-width="1.5"/>
+      <line x1="470" y1="262" x2="470" y2="254" stroke="#8a6a3a" stroke-width="1.5"/>
+      <ellipse cx="440" cy="265" rx="3" ry="4" fill="#fff4d0" opacity="0.9"/>
+      <ellipse cx="460" cy="247" rx="3" ry="4" fill="#fff4d0" opacity="0.9"/>
+      <ellipse cx="480" cy="265" rx="3" ry="4" fill="#fff4d0" opacity="0.9"/>
+      <line x1="740" y1="288" x2="740" y2="250" stroke="#8a6a3a" stroke-width="2"/>
+      <line x1="720" y1="268" x2="760" y2="268" stroke="#8a6a3a" stroke-width="1.5"/>
+      <ellipse cx="720" cy="265" rx="3" ry="4" fill="#fff4d0" opacity="0.9"/>
+      <ellipse cx="740" cy="247" rx="3" ry="4" fill="#fff4d0" opacity="0.9"/>
+      <ellipse cx="760" cy="265" rx="3" ry="4" fill="#fff4d0" opacity="0.9"/>
+      <path d="M50 0 L50 390 Q50 490 150 490 Q250 480 280 390 L280 0Z" fill="#5a1a2a" opacity="0.4"/>
+      <path d="M1150 0 L1150 390 Q1150 490 1050 490 Q950 480 920 390 L920 0Z" fill="#5a1a2a" opacity="0.4"/>
+      <path d="M50 0 L50 390" stroke="#c4976a" stroke-width="1.5" opacity="0.55"/>
+      <path d="M280 0 L280 390" stroke="#c4976a" stroke-width="1.5" opacity="0.55"/>
+      <path d="M920 0 L920 390" stroke="#c4976a" stroke-width="1.5" opacity="0.55"/>
+      <path d="M1150 0 L1150 390" stroke="#c4976a" stroke-width="1.5" opacity="0.55"/>
+      <line x1="580" y1="0" x2="580" y2="72" stroke="#c4976a" stroke-width="2" opacity="0.7"/>
+      <ellipse cx="580" cy="77" rx="58" ry="11" fill="none" stroke="#c4976a" stroke-width="1.5" opacity="0.65"/>
+      <ellipse cx="580" cy="82" rx="42" ry="8" fill="none" stroke="#c4976a" stroke-width="1" opacity="0.55"/>
+      <ellipse cx="580" cy="87" rx="26" ry="6" fill="none" stroke="#c4976a" stroke-width="1" opacity="0.55"/>
+      <line x1="540" y1="77" x2="534" y2="100" stroke="#c4976a" stroke-width="0.8" opacity="0.5"/>
+      <ellipse cx="534" cy="102" rx="3" ry="4" fill="#c4976a" opacity="0.45"/>
+      <line x1="580" y1="75" x2="580" y2="105" stroke="#c4976a" stroke-width="0.8" opacity="0.5"/>
+      <ellipse cx="580" cy="107" rx="3" ry="4" fill="#c4976a" opacity="0.45"/>
+      <line x1="620" y1="77" x2="626" y2="100" stroke="#c4976a" stroke-width="0.8" opacity="0.5"/>
+      <ellipse cx="626" cy="102" rx="3" ry="4" fill="#c4976a" opacity="0.45"/>
+      <path d="M80 28 Q200 50 300 32 Q400 16 500 42 Q600 62 700 40 Q800 20 900 46 Q1000 62 1100 38" fill="none" stroke="#c4976a" stroke-width="0.5" opacity="0.35"/>
+      <circle cx="160" cy="40" r="2" fill="#ffe090" opacity="0.7"/>
+      <circle cx="380" cy="26" r="2" fill="#ffe090" opacity="0.7"/>
+      <circle cx="620" cy="72" r="2" fill="#ffe090" opacity="0.7"/>
+      <circle cx="820" cy="30" r="2" fill="#ffe090" opacity="0.7"/>
+      <ellipse cx="270" cy="300" rx="20" ry="7" fill="#f0e8da" opacity="0.9"/>
+      <ellipse cx="680" cy="300" rx="20" ry="7" fill="#f0e8da" opacity="0.9"/>
+      <ellipse cx="900" cy="300" rx="20" ry="7" fill="#f0e8da" opacity="0.9"/>
+      <rect width="1200" height="540" fill="#000" opacity="0.36"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <span class="hero-badge" id="h-badge">Организация свадеб по всему Казахстану</span>
+    <h1 class="hero-title" id="h-title">Ваш день —<br><em>вне времени</em></h1>
+    <p class="hero-sub" id="h-sub">Казахский стиль · Европейская классика · Минимализм · Boho</p>
+    <button class="btn-gold" id="h-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Получить консультацию</button>
+    <button class="btn-ghost" id="h-port" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Смотреть портфолио</button>
+  </div>
+</section>
+
+<!-- STYLES -->
+<div id="styles" style="background:#faf8f5;padding:72px 0;">
+  <div class="sec" style="padding:0 2rem;">
+    <div class="sec-head">
+      <div class="sec-label" id="sl-lbl">Стили оформления</div>
+      <h2 class="sec-title" id="sl-ttl">Четыре направления</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="styles-grid">
+      <div class="style-card">
+        <div class="style-ill">
+          <svg viewBox="0 0 280 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="200" fill="#1a0e06"/>
+            <path d="M0 200 L0 95 Q140 18 280 95 L280 200Z" fill="#2a1508" opacity="0.9"/>
+            <path d="M22 200 L22 103 Q140 28 258 103 L258 200" fill="none" stroke="#c4976a" stroke-width="1.5" opacity="0.75"/>
+            <path d="M124 40 L132 40 L140 34 L148 40 L156 40 L156 48 L148 48 L140 54 L132 48 L124 48Z" fill="#c4976a" opacity="0.65"/>
+            <circle cx="140" cy="44" r="10" fill="none" stroke="#c4976a" stroke-width="0.8" opacity="0.5"/>
+            <path d="M28 128 L36 120 L44 128 L36 136Z" fill="#c4976a" opacity="0.55"/>
+            <path d="M236 128 L244 120 L252 128 L244 136Z" fill="#c4976a" opacity="0.55"/>
+            <rect x="30" y="155" width="220" height="11" rx="2" fill="#3d2010"/>
+            <rect x="24" y="149" width="232" height="8" rx="1" fill="#f5f0e5"/>
+            <rect x="24" y="150" width="232" height="2.5" fill="#8b1a1a" opacity="0.75"/>
+            <path d="M60 151.5 L65 149 L70 151.5 L65 154Z" fill="#c4976a" opacity="0.8"/>
+            <path d="M140 151.5 L145 149 L150 151.5 L145 154Z" fill="#c4976a" opacity="0.8"/>
+            <path d="M220 151.5 L225 149 L230 151.5 L225 154Z" fill="#c4976a" opacity="0.8"/>
+            <rect x="136" y="122" width="8" height="29" fill="#4a2a10"/>
+            <ellipse cx="140" cy="116" rx="24" ry="18" fill="#8b2040" opacity="0.8"/>
+            <ellipse cx="126" cy="122" rx="14" ry="10" fill="#c04060" opacity="0.7"/>
+            <ellipse cx="154" cy="121" rx="12" ry="9" fill="#c04060" opacity="0.7"/>
+            <ellipse cx="140" cy="108" rx="10" ry="8" fill="#e08090" opacity="0.8"/>
+            <rect x="35" y="165" width="30" height="18" rx="2" fill="#2d1808" opacity="0.8"/>
+            <path d="M42 168 L50 165 L58 168" fill="#c4976a" opacity="0.5"/>
+            <rect x="215" y="165" width="30" height="18" rx="2" fill="#2d1808" opacity="0.8"/>
+            <rect width="280" height="200" fill="#000" opacity="0.18"/>
+            <rect x="0" y="176" width="280" height="24" fill="#000" opacity="0.55"/>
+            <text x="140" y="192" text-anchor="middle" font-size="11" fill="#c4976a" font-family="Georgia,serif" letter-spacing="1">Қазақша стиль</text>
+          </svg>
+        </div>
+        <div class="style-info">
+          <div class="style-name" id="s-kz">Казахский национальный</div>
+          <div class="style-desc" id="s-kzd">Орнаменты, шаңырақ, традиционные ткани, красно-золотая палитра.</div>
+        </div>
+      </div>
+      <div class="style-card">
+        <div class="style-ill">
+          <svg viewBox="0 0 280 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="200" fill="#1a1628"/>
+            <line x1="140" y1="0" x2="140" y2="22" stroke="#b0a070" stroke-width="2"/>
+            <ellipse cx="140" cy="26" rx="46" ry="9" fill="none" stroke="#d4c080" stroke-width="1.5" opacity="0.85"/>
+            <ellipse cx="140" cy="31" rx="32" ry="7" fill="none" stroke="#d4c080" stroke-width="1" opacity="0.7"/>
+            <line x1="103" y1="26" x2="98" y2="46" stroke="#c8d8e8" stroke-width="0.8" opacity="0.6"/>
+            <path d="M95 46 L98 54 L101 46Z" fill="#c8d8e8" opacity="0.4"/>
+            <line x1="140" y1="24" x2="140" y2="52" stroke="#c8d8e8" stroke-width="0.8" opacity="0.6"/>
+            <path d="M137 52 L140 60 L143 52Z" fill="#c8d8e8" opacity="0.4"/>
+            <line x1="177" y1="26" x2="182" y2="46" stroke="#c8d8e8" stroke-width="0.8" opacity="0.6"/>
+            <path d="M179 46 L182 54 L185 46Z" fill="#c8d8e8" opacity="0.4"/>
+            <ellipse cx="140" cy="148" rx="82" ry="24" fill="#f5f0ea"/>
+            <path d="M58 148 Q58 170 140 176 Q222 170 222 148" fill="#f9f5f0" opacity="0.6"/>
+            <rect x="126" y="106" width="5" height="44" fill="#6a5030"/>
+            <ellipse cx="128" cy="98" rx="26" ry="20" fill="#e8d8c4" opacity="0.9"/>
+            <ellipse cx="114" cy="105" rx="16" ry="12" fill="#f0e4d4" opacity="0.8"/>
+            <ellipse cx="142" cy="103" rx="14" ry="11" fill="#f0e4d4" opacity="0.8"/>
+            <ellipse cx="128" cy="90" rx="11" ry="9" fill="#fff8f0" opacity="0.9"/>
+            <ellipse cx="96" cy="147" rx="14" ry="5" fill="#f0e8da" opacity="0.9"/>
+            <ellipse cx="182" cy="147" rx="14" ry="5" fill="#f0e8da" opacity="0.9"/>
+            <rect x="72" y="135" width="2.5" height="14" fill="#f5f0e0"/>
+            <ellipse cx="73" cy="134" rx="2" ry="2.5" fill="#fff090" opacity="0.85"/>
+            <rect x="205" y="135" width="2.5" height="14" fill="#f5f0e0"/>
+            <ellipse cx="206" cy="134" rx="2" ry="2.5" fill="#fff090" opacity="0.85"/>
+            <rect x="40" y="160" width="26" height="22" rx="2" fill="#2a2010" opacity="0.9"/>
+            <line x1="45" y1="160" x2="61" y2="182" stroke="#4a3820" stroke-width="1.5" opacity="0.7"/>
+            <line x1="61" y1="160" x2="45" y2="182" stroke="#4a3820" stroke-width="1.5" opacity="0.7"/>
+            <path d="M44 162 Q53 157 62 162" fill="none" stroke="#c4976a" stroke-width="1.5" opacity="0.8"/>
+            <rect x="214" y="160" width="26" height="22" rx="2" fill="#2a2010" opacity="0.9"/>
+            <line x1="219" y1="160" x2="235" y2="182" stroke="#4a3820" stroke-width="1.5" opacity="0.7"/>
+            <line x1="235" y1="160" x2="219" y2="182" stroke="#4a3820" stroke-width="1.5" opacity="0.7"/>
+            <path d="M218 162 Q227 157 236 162" fill="none" stroke="#c4976a" stroke-width="1.5" opacity="0.8"/>
+            <rect width="280" height="200" fill="#000" opacity="0.12"/>
+            <rect x="0" y="176" width="280" height="24" fill="#000" opacity="0.55"/>
+            <text x="140" y="192" text-anchor="middle" font-size="11" fill="#d4c080" font-family="Georgia,serif" letter-spacing="1">Европейская классика</text>
+          </svg>
+        </div>
+        <div class="style-info">
+          <div class="style-name" id="s-eu">Европейская классика</div>
+          <div class="style-desc" id="s-eud">Хрусталь, белые цветы, кросс-бэк стулья, свечи. Вневременная элегантность.</div>
+        </div>
+      </div>
+      <div class="style-card">
+        <div class="style-ill">
+          <svg viewBox="0 0 280 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="128" fill="#f8f6f3"/>
+            <rect x="0" y="128" width="280" height="72" fill="#e8e4de"/>
+            <line x1="0" y1="142" x2="280" y2="142" stroke="#d8d4ce" stroke-width="0.5"/>
+            <line x1="0" y1="158" x2="280" y2="158" stroke="#d8d4ce" stroke-width="0.5"/>
+            <line x1="65" y1="128" x2="65" y2="200" stroke="#d8d4ce" stroke-width="0.5"/>
+            <line x1="140" y1="128" x2="140" y2="200" stroke="#d8d4ce" stroke-width="0.5"/>
+            <line x1="215" y1="128" x2="215" y2="200" stroke="#d8d4ce" stroke-width="0.5"/>
+            <path d="M88 130 L88 52 Q140 20 192 52 L192 130" fill="none" stroke="#c8c0b4" stroke-width="1.5"/>
+            <line x1="90" y1="0" x2="90" y2="34" stroke="#b8b0a4" stroke-width="0.8"/>
+            <circle cx="90" cy="37" r="5.5" fill="rgba(245,240,225,0.85)"/>
+            <line x1="140" y1="0" x2="140" y2="25" stroke="#b8b0a4" stroke-width="0.8"/>
+            <circle cx="140" cy="28" r="6.5" fill="rgba(245,240,225,0.85)"/>
+            <line x1="190" y1="0" x2="190" y2="34" stroke="#b8b0a4" stroke-width="0.8"/>
+            <circle cx="190" cy="37" r="5.5" fill="rgba(245,240,225,0.85)"/>
+            <rect x="117" y="92" width="3" height="40" fill="#a89870"/>
+            <ellipse cx="118" cy="85" rx="26" ry="18" fill="#d4c8b0" opacity="0.7"/>
+            <ellipse cx="104" cy="92" rx="16" ry="12" fill="#c8bcac" opacity="0.6"/>
+            <ellipse cx="132" cy="90" rx="14" ry="11" fill="#c8bcac" opacity="0.6"/>
+            <path d="M100 128 Q102 110 105 95" fill="none" stroke="#b4a890" stroke-width="1.2"/>
+            <path d="M136 128 Q134 110 131 95" fill="none" stroke="#b4a890" stroke-width="1.2"/>
+            <rect x="38" y="138" width="204" height="7" rx="1" fill="#e8e2d8"/>
+            <rect x="38" y="134" width="204" height="6" rx="1" fill="#f5f2ee"/>
+            <rect x="99" y="122" width="2" height="13" fill="#f5f2ee"/>
+            <ellipse cx="100" cy="121" rx="1.5" ry="2" fill="#e8c060" opacity="0.8"/>
+            <rect x="139" y="118" width="2" height="17" fill="#f5f2ee"/>
+            <ellipse cx="140" cy="117" rx="1.5" ry="2" fill="#e8c060" opacity="0.8"/>
+            <rect x="179" y="122" width="2" height="13" fill="#f5f2ee"/>
+            <ellipse cx="180" cy="121" rx="1.5" ry="2" fill="#e8c060" opacity="0.8"/>
+            <rect x="50" y="148" width="30" height="32" rx="2" fill="#eae6e0" opacity="0.85"/>
+            <rect x="50" y="142" width="30" height="9" rx="2" fill="#ddd8d2" opacity="0.85"/>
+            <rect x="200" y="148" width="30" height="32" rx="2" fill="#eae6e0" opacity="0.85"/>
+            <rect x="200" y="142" width="30" height="9" rx="2" fill="#ddd8d2" opacity="0.85"/>
+            <rect x="0" y="176" width="280" height="24" fill="#1a1614" opacity="0.72"/>
+            <text x="140" y="192" text-anchor="middle" font-size="11" fill="#c8bca8" font-family="Georgia,serif" letter-spacing="1">Минимализм</text>
+          </svg>
+        </div>
+        <div class="style-info">
+          <div class="style-name" id="s-mn">Минимализм / Modern</div>
+          <div class="style-desc" id="s-mnd">Нейтральная палитра, пампасная трава, тонкий декор. Чисто и современно.</div>
+        </div>
+      </div>
+      <div class="style-card">
+        <div class="style-ill">
+          <svg viewBox="0 0 280 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="200" fill="#0e1408"/>
+            <rect width="280" height="98" fill="#0e1a2a"/>
+            <path d="M0 98 Q70 84 140 96 Q210 108 280 95 L280 200 L0 200Z" fill="#1a2210"/>
+            <path d="M0 98 L0 54 Q12 36 24 52 Q28 36 38 52 L54 98Z" fill="#0a1008" opacity="0.9"/>
+            <path d="M226 98 L226 55 Q240 36 254 54 Q258 36 268 52 L280 98Z" fill="#0a1008" opacity="0.9"/>
+            <circle cx="38" cy="15" r="0.8" fill="#fff" opacity="0.7"/>
+            <circle cx="100" cy="7" r="0.9" fill="#fff" opacity="0.6"/>
+            <circle cx="160" cy="14" r="0.8" fill="#fff" opacity="0.7"/>
+            <rect x="68" y="10" width="4" height="90" fill="#6a5030" rx="2"/>
+            <rect x="208" y="10" width="4" height="90" fill="#6a5030" rx="2"/>
+            <rect x="66" y="8" width="148" height="5" fill="#7a6040" rx="2"/>
+            <line x1="88" y1="13" x2="87" y2="42" stroke="#d4c8a8" stroke-width="1.2"/>
+            <line x1="120" y1="13" x2="120" y2="48" stroke="#d4c8a8" stroke-width="1.2"/>
+            <line x1="160" y1="13" x2="161" y2="42" stroke="#d4c8a8" stroke-width="1.2"/>
+            <ellipse cx="70" cy="30" rx="15" ry="10" fill="#1a3010" opacity="0.8"/>
+            <ellipse cx="70" cy="46" rx="14" ry="9" fill="#243818" opacity="0.7"/>
+            <ellipse cx="210" cy="30" rx="15" ry="10" fill="#1a3010" opacity="0.8"/>
+            <ellipse cx="210" cy="46" rx="14" ry="9" fill="#243818" opacity="0.7"/>
+            <circle cx="64" cy="32" r="2.5" fill="#e8d090" opacity="0.8"/>
+            <circle cx="216" cy="31" r="2.5" fill="#e8d090" opacity="0.8"/>
+            <path d="M70 10 Q140 4 210 10" fill="none" stroke="#c8b860" stroke-width="0.8" opacity="0.65"/>
+            <circle cx="92" cy="6" r="1.8" fill="#fff090" opacity="0.9"/>
+            <circle cx="120" cy="3" r="1.8" fill="#fff090" opacity="0.9"/>
+            <circle cx="150" cy="4" r="1.8" fill="#fff090" opacity="0.9"/>
+            <rect x="62" y="108" width="156" height="6" rx="1" fill="#4a3018"/>
+            <rect x="62" y="104" width="156" height="5" rx="1" fill="#5a3c20"/>
+            <rect x="116" y="86" width="4" height="19" fill="#5a4020"/>
+            <ellipse cx="118" cy="79" rx="18" ry="13" fill="#2d4820" opacity="0.8"/>
+            <circle cx="111" cy="81" r="5" fill="#e8c040" opacity="0.9"/>
+            <circle cx="125" cy="78" r="4" fill="#e8c040" opacity="0.9"/>
+            <circle cx="104" cy="88" r="3" fill="#f8f4e8" opacity="0.8"/>
+            <path d="M90 106 Q88 92 89 78" fill="none" stroke="#8070a0" stroke-width="1.5"/>
+            <circle cx="89" cy="79" r="2.5" fill="#9080b0" opacity="0.7"/>
+            <rect x="22" y="118" width="26" height="13" rx="2" fill="#7a6030" opacity="0.8"/>
+            <rect x="232" y="118" width="26" height="13" rx="2" fill="#7a6030" opacity="0.8"/>
+            <rect width="280" height="200" fill="#000" opacity="0.16"/>
+            <rect x="0" y="176" width="280" height="24" fill="#000" opacity="0.55"/>
+            <text x="140" y="192" text-anchor="middle" font-size="11" fill="#c8b870" font-family="Georgia,serif" letter-spacing="1">Boho / Природный</text>
+          </svg>
+        </div>
+        <div class="style-info">
+          <div class="style-name" id="s-bh">Boho / Природный</div>
+          <div class="style-desc" id="s-bhd">Макраме, подсолнухи, лаванда, fairy lights под открытым небом.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOCATIONS -->
+<div id="locations" style="background:#fff;padding:72px 0;border-top:0.5px solid #e8e0d4;">
+  <div class="sec" style="padding:0 2rem;">
+    <div class="sec-head">
+      <div class="sec-label" id="lc-lbl">Площадки</div>
+      <h2 class="sec-title" id="lc-ttl">Рестораны и локации</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="locs-grid">
+      <div class="loc-card">
+        <div class="loc-img">
+          <svg viewBox="0 0 400 190" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="190" fill="#16100a"/>
+            <rect x="0" y="0" width="60" height="190" fill="#1a1208" opacity="0.7"/>
+            <rect x="340" y="0" width="60" height="190" fill="#1a1208" opacity="0.7"/>
+            <rect x="58" y="0" width="2" height="190" fill="#c4976a" opacity="0.45"/>
+            <rect x="340" y="0" width="2" height="190" fill="#c4976a" opacity="0.45"/>
+            <line x1="200" y1="0" x2="200" y2="20" stroke="#b0a070" stroke-width="2"/>
+            <ellipse cx="200" cy="24" rx="48" ry="10" fill="none" stroke="#d4c080" stroke-width="1.5" opacity="0.85"/>
+            <ellipse cx="200" cy="29" rx="34" ry="7" fill="none" stroke="#d4c080" stroke-width="1" opacity="0.75"/>
+            <line x1="162" y1="24" x2="157" y2="46" stroke="#c8d8e8" stroke-width="0.8" opacity="0.55"/>
+            <path d="M154 46 L157 54 L160 46Z" fill="#c8d8e8" opacity="0.4"/>
+            <line x1="200" y1="22" x2="200" y2="52" stroke="#c8d8e8" stroke-width="0.8" opacity="0.55"/>
+            <path d="M197 52 L200 60 L203 52Z" fill="#c8d8e8" opacity="0.4"/>
+            <line x1="238" y1="24" x2="243" y2="46" stroke="#c8d8e8" stroke-width="0.8" opacity="0.55"/>
+            <path d="M240 46 L243 54 L246 46Z" fill="#c8d8e8" opacity="0.4"/>
+            <rect x="70" y="128" width="260" height="12" rx="2" fill="#3d2010"/>
+            <rect x="70" y="122" width="260" height="9" rx="1" fill="#f8f4ee"/>
+            <rect x="70" y="123" width="260" height="2.5" fill="#8b1a1a" opacity="0.75"/>
+            <rect x="198" y="96" width="4" height="27" fill="#5a3d22"/>
+            <ellipse cx="200" cy="89" rx="26" ry="20" fill="#9e3a5a" opacity="0.8"/>
+            <ellipse cx="185" cy="96" rx="16" ry="12" fill="#c4617a" opacity="0.7"/>
+            <ellipse cx="215" cy="94" rx="14" ry="11" fill="#c4617a" opacity="0.7"/>
+            <ellipse cx="200" cy="80" rx="11" ry="9" fill="#f0a0b8" opacity="0.8"/>
+            <ellipse cx="100" cy="124" rx="16" ry="5" fill="#f0e8da" opacity="0.9"/>
+            <ellipse cx="200" cy="124" rx="16" ry="5" fill="#f0e8da" opacity="0.9"/>
+            <ellipse cx="300" cy="124" rx="16" ry="5" fill="#f0e8da" opacity="0.9"/>
+            <rect x="78" y="140" width="24" height="28" rx="2" fill="#2a1808"/>
+            <rect x="78" y="134" width="24" height="9" rx="1" fill="#3a2510"/>
+            <path d="M82 137 L90 134 L98 137" fill="#c4976a" opacity="0.5"/>
+            <rect x="178" y="140" width="24" height="28" rx="2" fill="#2a1808"/>
+            <rect x="298" y="140" width="24" height="28" rx="2" fill="#2a1808"/>
+            <rect width="400" height="190" fill="#000" opacity="0.2"/>
+          </svg>
+        </div>
+        <div class="loc-body">
+          <div class="loc-name" id="l1n">Grand Ballroom</div>
+          <div class="loc-meta"><span id="l1c">Астана · Алматы</span><span id="l1g">до 500 гостей</span></div>
+          <span class="loc-tag" id="l1t">Люкс</span>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-img">
+          <svg viewBox="0 0 400 190" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="190" fill="#0a1808"/>
+            <rect width="400" height="105" fill="#0e1a2a"/>
+            <path d="M0 105 Q100 88 200 100 Q300 112 400 98 L400 190 L0 190Z" fill="#141e10"/>
+            <path d="M0 105 L0 58 Q15 38 30 55 Q35 38 46 55 L66 105Z" fill="#0a1008" opacity="0.9"/>
+            <path d="M334 105 L334 60 Q350 40 364 58 L400 105Z" fill="#0a1008" opacity="0.9"/>
+            <circle cx="110" cy="8" r="1" fill="#fff" opacity="0.6"/>
+            <circle cx="200" cy="14" r="0.9" fill="#fff" opacity="0.7"/>
+            <circle cx="290" cy="7" r="1" fill="#fff" opacity="0.6"/>
+            <path d="M70 78 Q135 68 200 73 Q265 78 330 70" fill="none" stroke="#c8b860" stroke-width="0.9" opacity="0.65"/>
+            <circle cx="90" cy="74" r="2" fill="#fff090" opacity="0.9"/>
+            <circle cx="140" cy="68" r="2" fill="#fff090" opacity="0.9"/>
+            <circle cx="200" cy="72" r="2" fill="#fff090" opacity="0.9"/>
+            <circle cx="260" cy="76" r="2" fill="#fff090" opacity="0.9"/>
+            <circle cx="315" cy="68" r="2" fill="#fff090" opacity="0.9"/>
+            <rect x="80" y="130" width="240" height="8" rx="1" fill="#3a2810"/>
+            <rect x="80" y="125" width="240" height="6" rx="1" fill="#f5f0e8"/>
+            <rect x="80" y="126" width="240" height="2" fill="#c47050" opacity="0.7"/>
+            <rect x="136" y="110" width="3" height="17" fill="#5a4020"/>
+            <ellipse cx="138" cy="104" rx="18" ry="13" fill="#2d4820" opacity="0.8"/>
+            <circle cx="132" cy="106" r="5.5" fill="#e8c040" opacity="0.9"/>
+            <circle cx="144" cy="102" r="4.5" fill="#e8c040" opacity="0.9"/>
+            <rect x="258" y="110" width="3" height="17" fill="#5a4020"/>
+            <ellipse cx="260" cy="104" rx="18" ry="13" fill="#2d4820" opacity="0.8"/>
+            <circle cx="254" cy="106" r="5.5" fill="#e8c040" opacity="0.9"/>
+            <circle cx="266" cy="102" r="4.5" fill="#e8c040" opacity="0.9"/>
+            <rect x="68" y="150" width="24" height="28" rx="3" fill="#f0ece4" opacity="0.9"/>
+            <rect x="148" y="150" width="24" height="28" rx="3" fill="#f0ece4" opacity="0.9"/>
+            <rect x="248" y="150" width="24" height="28" rx="3" fill="#f0ece4" opacity="0.9"/>
+            <rect x="308" y="150" width="24" height="28" rx="3" fill="#f0ece4" opacity="0.9"/>
+            <rect width="400" height="190" fill="#000" opacity="0.18"/>
+          </svg>
+        </div>
+        <div class="loc-body">
+          <div class="loc-name" id="l2n">Открытая терраса</div>
+          <div class="loc-meta"><span id="l2c">Алматы · Шымкент</span><span id="l2g">до 200 гостей</span></div>
+          <span class="loc-tag" id="l2t">Природа</span>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-img">
+          <svg viewBox="0 0 400 190" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="190" fill="#1e1408"/>
+            <line x1="130" y1="0" x2="130" y2="36" stroke="#8a6030" stroke-width="1"/>
+            <path d="M118 36 Q130 46 142 36" fill="#c4976a" opacity="0.8"/>
+            <ellipse cx="130" cy="41" rx="6" ry="5" fill="#ffe090" opacity="0.65"/>
+            <line x1="200" y1="0" x2="200" y2="32" stroke="#8a6030" stroke-width="1.2"/>
+            <path d="M188 32 Q200 42 212 32" fill="#c4976a" opacity="0.85"/>
+            <ellipse cx="200" cy="37" rx="7" ry="5" fill="#ffe090" opacity="0.7"/>
+            <line x1="270" y1="0" x2="270" y2="36" stroke="#8a6030" stroke-width="1"/>
+            <path d="M258 36 Q270 46 282 36" fill="#c4976a" opacity="0.8"/>
+            <ellipse cx="270" cy="41" rx="6" ry="5" fill="#ffe090" opacity="0.65"/>
+            <ellipse cx="130" cy="148" rx="60" ry="18" fill="#f5f0e8"/>
+            <path d="M70 148 Q70 168 130 174 Q190 168 190 148" fill="#f9f5f0" opacity="0.6"/>
+            <rect x="128" y="116" width="4" height="34" fill="#6a5030"/>
+            <ellipse cx="130" cy="108" rx="22" ry="16" fill="#6a2035" opacity="0.85"/>
+            <ellipse cx="118" cy="114" rx="14" ry="11" fill="#902840" opacity="0.7"/>
+            <ellipse cx="142" cy="112" rx="12" ry="9" fill="#902840" opacity="0.7"/>
+            <ellipse cx="130" cy="100" rx="10" ry="8" fill="#f0a0a8" opacity="0.8"/>
+            <rect x="100" y="140" width="2" height="10" fill="#f5f0e0"/>
+            <ellipse cx="101" cy="139" rx="1.5" ry="2" fill="#e8c060" opacity="0.8"/>
+            <rect x="158" y="140" width="2" height="10" fill="#f5f0e0"/>
+            <ellipse cx="270" cy="148" rx="60" ry="18" fill="#f5f0e8"/>
+            <path d="M210 148 Q210 168 270 174 Q330 168 330 148" fill="#f9f5f0" opacity="0.6"/>
+            <rect x="268" y="116" width="4" height="34" fill="#6a5030"/>
+            <ellipse cx="270" cy="108" rx="22" ry="16" fill="#6a2035" opacity="0.85"/>
+            <ellipse cx="258" cy="114" rx="14" ry="11" fill="#902840" opacity="0.7"/>
+            <ellipse cx="282" cy="112" rx="12" ry="9" fill="#902840" opacity="0.7"/>
+            <rect x="240" y="140" width="2" height="10" fill="#f5f0e0"/>
+            <rect x="92" y="160" width="24" height="20" rx="2" fill="#2a1808" opacity="0.9"/>
+            <rect x="158" y="160" width="24" height="20" rx="2" fill="#2a1808" opacity="0.9"/>
+            <rect x="242" y="160" width="24" height="20" rx="2" fill="#2a1808" opacity="0.9"/>
+            <rect x="308" y="160" width="24" height="20" rx="2" fill="#2a1808" opacity="0.9"/>
+            <rect width="400" height="190" fill="#000" opacity="0.2"/>
+          </svg>
+        </div>
+        <div class="loc-body">
+          <div class="loc-name" id="l3n">Камерный ресторан</div>
+          <div class="loc-meta"><span id="l3c">По всему Казахстану</span><span id="l3g">до 80 гостей</span></div>
+          <span class="loc-tag" id="l3t">Уютно</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<div id="packages" style="background:#faf8f5;padding:72px 0;border-top:0.5px solid #e8e0d4;">
+  <div class="sec" style="padding:0 2rem;">
+    <div class="sec-head">
+      <div class="sec-label" id="pk-lbl">Услуги и цены</div>
+      <h2 class="sec-title" id="pk-ttl">Пакеты организации</h2>
+      <div class="divider"></div>
+      <p style="font-size:12px;color:#aaa;margin-top:0.5rem;" id="pk-note">Цены зависят от количества гостей, локации и выбранных услуг. Итоговая стоимость рассчитывается индивидуально.</p>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card">
+        <div class="pkg-name" id="pk1n">Серебро</div>
+        <div class="pkg-note" id="pk1g">до 100 гостей</div>
+        <div class="pkg-price">от 4,5 — 6 млн ₸<small id="pk1s">аренда зала · декор · координация</small></div>
+        <ul class="pkg-feats">
+          <li id="pk1-1">Декор зала и президиума</li>
+          <li id="pk1-2">Базовая флористика</li>
+          <li id="pk1-3">Подбор локации</li>
+          <li id="pk1-4">Координация в день свадьбы</li>
+          <li id="pk1-5">Консультация по меню</li>
+        </ul>
+        <button class="btn-gold" style="width:100%;" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Обсудить детали</button>
+      </div>
+      <div class="pkg-card feat">
+        <div class="pkg-badge" id="pk2-badge">Популярный выбор</div>
+        <div class="pkg-name" id="pk2n">Золото</div>
+        <div class="pkg-note" id="pk2g">до 200 гостей</div>
+        <div class="pkg-price">от 8,5 — 12 млн ₸<small id="pk2s">полный комплекс под ключ</small></div>
+        <ul class="pkg-feats">
+          <li id="pk2-1">Полный декор зала</li>
+          <li id="pk2-2">Премиум флористика</li>
+          <li id="pk2-3">Тамада, DJ, аппаратура</li>
+          <li id="pk2-4">Фото / видео, кортеж</li>
+          <li id="pk2-5">Казахский или европейский стиль</li>
+          <li id="pk2-6">Свадебный торт</li>
+        </ul>
+        <button class="btn-gold" style="width:100%;" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Обсудить детали</button>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name" id="pk3n">Платина</div>
+        <div class="pkg-note" id="pk3g">от 250 гостей</div>
+        <div class="pkg-price">от 13 — 18 млн ₸<small id="pk3s">VIP-сопровождение · любой стиль</small></div>
+        <ul class="pkg-feats">
+          <li id="pk3-1">Эксклюзивный декор</li>
+          <li id="pk3-2">Живая музыка / артисты</li>
+          <li id="pk3-3">Catering и банкет</li>
+          <li id="pk3-4">VIP-координация 12+ ч</li>
+          <li id="pk3-5">Любой стиль оформления</li>
+          <li id="pk3-6">Полное сопровождение</li>
+        </ul>
+        <button class="btn-gold" style="width:100%;" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Обсудить детали</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="portfolio" style="background:#fff;padding:72px 0;border-top:0.5px solid #e8e0d4;">
+  <div class="sec" style="padding:0 2rem;">
+    <div class="sec-head">
+      <div class="sec-label" id="po-lbl">Наши работы</div>
+      <h2 class="sec-title" id="po-ttl">Портфолио</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="port-grid">
+      <div class="port-item lg" style="height:260px;">
+        <svg viewBox="0 0 520 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="520" height="260" fill="#1e1208"/>
+          <rect x="0" y="0" width="65" height="260" fill="#160e06" opacity="0.75"/>
+          <rect x="455" y="0" width="65" height="260" fill="#160e06" opacity="0.75"/>
+          <rect x="63" y="0" width="2" height="260" fill="#c4976a" opacity="0.45"/>
+          <rect x="455" y="0" width="2" height="260" fill="#c4976a" opacity="0.45"/>
+          <line x1="260" y1="0" x2="260" y2="25" stroke="#b0a070" stroke-width="2.5"/>
+          <ellipse cx="260" cy="30" rx="55" ry="11" fill="none" stroke="#d4c080" stroke-width="2" opacity="0.85"/>
+          <ellipse cx="260" cy="36" rx="40" ry="8" fill="none" stroke="#d4c080" stroke-width="1.5" opacity="0.75"/>
+          <ellipse cx="260" cy="42" rx="24" ry="6" fill="none" stroke="#d4c080" stroke-width="1" opacity="0.65"/>
+          <line x1="218" y1="30" x2="212" y2="55" stroke="#c8d8e8" stroke-width="0.8" opacity="0.55"/>
+          <path d="M209 55 L212 63 L215 55Z" fill="#c8d8e8" opacity="0.4"/>
+          <line x1="260" y1="28" x2="260" y2="62" stroke="#c8d8e8" stroke-width="0.8" opacity="0.55"/>
+          <path d="M257 62 L260 70 L263 62Z" fill="#c8d8e8" opacity="0.4"/>
+          <line x1="302" y1="30" x2="308" y2="55" stroke="#c8d8e8" stroke-width="0.8" opacity="0.55"/>
+          <path d="M305 55 L308 63 L311 55Z" fill="#c8d8e8" opacity="0.4"/>
+          <rect x="75" y="158" width="370" height="13" rx="2" fill="#3d2010"/>
+          <rect x="75" y="151" width="370" height="9" rx="1" fill="#f8f4ee"/>
+          <rect x="75" y="152" width="370" height="2.5" fill="#8b1a1a" opacity="0.75"/>
+          <path d="M110 153.5 L116 151 L122 153.5 L116 156Z" fill="#c4976a" opacity="0.8"/>
+          <path d="M260 153.5 L266 151 L272 153.5 L266 156Z" fill="#c4976a" opacity="0.8"/>
+          <path d="M400 153.5 L406 151 L412 153.5 L406 156Z" fill="#c4976a" opacity="0.8"/>
+          <rect x="256" y="112" width="8" height="40" fill="#5a3d22"/>
+          <path d="M248 151 Q254 162 260 163 Q266 162 272 151 Q275 141 260 138 Q245 141 248 151Z" fill="#c4976a" opacity="0.85"/>
+          <ellipse cx="260" cy="101" rx="38" ry="29" fill="#9e3a5a" opacity="0.8"/>
+          <ellipse cx="238" cy="110" rx="24" ry="18" fill="#c4617a" opacity="0.7"/>
+          <ellipse cx="282" cy="108" rx="22" ry="16" fill="#c4617a" opacity="0.7"/>
+          <ellipse cx="260" cy="89" rx="17" ry="13" fill="#f0a0b8" opacity="0.8"/>
+          <ellipse cx="100" cy="144" rx="16" ry="6" fill="#f0e8da" opacity="0.9"/>
+          <ellipse cx="200" cy="144" rx="16" ry="6" fill="#f0e8da" opacity="0.9"/>
+          <ellipse cx="320" cy="144" rx="16" ry="6" fill="#f0e8da" opacity="0.9"/>
+          <ellipse cx="420" cy="144" rx="16" ry="6" fill="#f0e8da" opacity="0.9"/>
+          <rect x="83" y="171" width="26" height="32" rx="2" fill="#2a1808"/>
+          <rect x="83" y="164" width="26" height="10" rx="1" fill="#3a2510"/>
+          <path d="M87 167 L96 164 L105 167" fill="#c4976a" opacity="0.5"/>
+          <rect x="411" y="171" width="26" height="32" rx="2" fill="#2a1808"/>
+          <path d="M80 22 Q260 13 520 20" fill="none" stroke="#c4976a" stroke-width="0.5" opacity="0.35"/>
+          <circle cx="130" cy="16" r="1.5" fill="#ffe090" opacity="0.75"/>
+          <circle cx="290" cy="14" r="1.5" fill="#ffe090" opacity="0.75"/>
+          <circle cx="450" cy="13" r="1.5" fill="#ffe090" opacity="0.75"/>
+          <rect width="520" height="260" fill="#000" opacity="0.2"/>
+          <rect x="14" y="14" width="90" height="22" rx="2" fill="#8b1a1a" opacity="0.85"/>
+          <text x="59" y="29" text-anchor="middle" font-size="10" fill="#f5c090" font-family="sans-serif" letter-spacing="0.5">Қазақша стиль</text>
+        </svg>
+      </div>
+      <div class="port-item" style="height:260px;">
+        <svg viewBox="0 0 240 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="155" fill="#f8f6f3"/>
+          <rect x="0" y="155" width="240" height="105" fill="#e8e4de"/>
+          <line x1="0" y1="170" x2="240" y2="170" stroke="#d8d4ce" stroke-width="0.5"/>
+          <line x1="60" y1="155" x2="60" y2="260" stroke="#d8d4ce" stroke-width="0.5"/>
+          <line x1="120" y1="155" x2="120" y2="260" stroke="#d8d4ce" stroke-width="0.5"/>
+          <line x1="180" y1="155" x2="180" y2="260" stroke="#d8d4ce" stroke-width="0.5"/>
+          <path d="M50 158 L50 58 Q120 18 190 58 L190 158" fill="none" stroke="#c0b8ae" stroke-width="2"/>
+          <line x1="82" y1="0" x2="82" y2="36" stroke="#b8b0a4" stroke-width="0.8"/>
+          <circle cx="82" cy="39" r="5.5" fill="rgba(245,240,225,0.8)"/>
+          <line x1="120" y1="0" x2="120" y2="27" stroke="#b8b0a4" stroke-width="0.8"/>
+          <circle cx="120" cy="30" r="6.5" fill="rgba(245,240,225,0.8)"/>
+          <line x1="158" y1="0" x2="158" y2="36" stroke="#b8b0a4" stroke-width="0.8"/>
+          <circle cx="158" cy="39" r="5.5" fill="rgba(245,240,225,0.8)"/>
+          <rect x="117" y="115" width="3" height="45" fill="#a89870"/>
+          <ellipse cx="118" cy="107" rx="26" ry="18" fill="#d4c8b0" opacity="0.7"/>
+          <ellipse cx="104" cy="114" rx="16" ry="12" fill="#c8bcac" opacity="0.6"/>
+          <ellipse cx="132" cy="112" rx="14" ry="11" fill="#c8bcac" opacity="0.6"/>
+          <path d="M90 158 Q92 136 95 118" fill="none" stroke="#b4a890" stroke-width="1.2"/>
+          <path d="M146 158 Q144 136 141 118" fill="none" stroke="#b4a890" stroke-width="1.2"/>
+          <rect x="35" y="162" width="170" height="7" rx="1" fill="#e8e2d8"/>
+          <rect x="35" y="158" width="170" height="6" rx="1" fill="#f5f2ee"/>
+          <rect x="43" y="169" width="3" height="52" fill="#c8c0b4"/>
+          <rect x="194" y="169" width="3" height="52" fill="#c8c0b4"/>
+          <rect x="89" y="146" width="2" height="14" fill="#f5f2ee"/>
+          <ellipse cx="90" cy="145" rx="1.5" ry="2" fill="#e8c060" opacity="0.8"/>
+          <rect x="119" y="142" width="2" height="18" fill="#f5f2ee"/>
+          <ellipse cx="120" cy="141" rx="1.5" ry="2" fill="#e8c060" opacity="0.8"/>
+          <rect x="44" y="172" width="28" height="38" rx="2" fill="#eae6e0" opacity="0.85"/>
+          <rect x="44" y="165" width="28" height="10" rx="2" fill="#ddd8d2" opacity="0.85"/>
+          <rect x="168" y="172" width="28" height="38" rx="2" fill="#eae6e0" opacity="0.85"/>
+          <rect x="168" y="165" width="28" height="10" rx="2" fill="#ddd8d2" opacity="0.85"/>
+          <rect x="0" y="234" width="240" height="26" fill="#1a1614" opacity="0.72"/>
+          <text x="120" y="250" text-anchor="middle" font-size="10" fill="#c8bca8" font-family="Georgia,serif" letter-spacing="0.5">Минимализм</text>
+          <rect x="14" y="14" width="72" height="22" rx="2" fill="#4a4038" opacity="0.85"/>
+          <text x="50" y="29" text-anchor="middle" font-size="10" fill="#c8bca8" font-family="sans-serif">Modern</text>
+        </svg>
+      </div>
+      <div class="port-item" style="height:190px;">
+        <svg viewBox="0 0 240 190" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="190" fill="#0e1408"/>
+          <rect width="240" height="90" fill="#0e1a2a"/>
+          <path d="M0 90 Q60 75 120 86 Q180 97 240 84 L240 190 L0 190Z" fill="#1a2210"/>
+          <path d="M0 90 L0 48 Q11 30 22 47 Q26 30 35 46 L54 90Z" fill="#0a1008" opacity="0.9"/>
+          <circle cx="100" cy="6" r="0.9" fill="#fff" opacity="0.6"/>
+          <circle cx="160" cy="14" r="0.8" fill="#fff" opacity="0.7"/>
+          <rect x="58" y="8" width="4" height="90" fill="#6a5030" rx="2"/>
+          <rect x="178" y="8" width="4" height="90" fill="#6a5030" rx="2"/>
+          <rect x="56" y="6" width="128" height="5" fill="#7a6040" rx="2"/>
+          <path d="M62 8 Q120 2 178 8" fill="none" stroke="#c8b860" stroke-width="0.8" opacity="0.7"/>
+          <circle cx="90" cy="4" r="1.8" fill="#fff090" opacity="0.9"/>
+          <circle cx="120" cy="2" r="1.8" fill="#fff090" opacity="0.9"/>
+          <circle cx="152" cy="4" r="1.8" fill="#fff090" opacity="0.9"/>
+          <rect x="62" y="108" width="116" height="6" rx="1" fill="#4a3018"/>
+          <rect x="62" y="104" width="116" height="5" rx="1" fill="#5a3c20"/>
+          <rect x="116" y="86" width="4" height="19" fill="#5a4020"/>
+          <ellipse cx="118" cy="79" rx="18" ry="13" fill="#2d4820" opacity="0.8"/>
+          <circle cx="111" cy="81" r="5" fill="#e8c040" opacity="0.9"/>
+          <circle cx="125" cy="78" r="4" fill="#e8c040" opacity="0.9"/>
+          <rect x="22" y="118" width="26" height="13" rx="2" fill="#7a6030" opacity="0.8"/>
+          <rect x="192" y="118" width="26" height="13" rx="2" fill="#7a6030" opacity="0.8"/>
+          <rect width="240" height="190" fill="#000" opacity="0.16"/>
+          <rect x="14" y="14" width="56" height="22" rx="2" fill="#3a2a10" opacity="0.9"/>
+          <text x="42" y="29" text-anchor="middle" font-size="10" fill="#c8b870" font-family="sans-serif">Boho</text>
+        </svg>
+      </div>
+      <div class="port-item" style="height:190px;">
+        <svg viewBox="0 0 240 190" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="190" fill="#1a1628"/>
+          <line x1="120" y1="0" x2="120" y2="18" stroke="#b0a070" stroke-width="2"/>
+          <ellipse cx="120" cy="22" rx="44" ry="9" fill="none" stroke="#d4c080" stroke-width="1.5" opacity="0.85"/>
+          <ellipse cx="120" cy="27" rx="30" ry="6" fill="none" stroke="#d4c080" stroke-width="1" opacity="0.75"/>
+          <line x1="84" y1="22" x2="79" y2="42" stroke="#c8d8e8" stroke-width="0.8" opacity="0.6"/>
+          <path d="M76 42 L79 50 L82 42Z" fill="#c8d8e8" opacity="0.4"/>
+          <line x1="120" y1="20" x2="120" y2="48" stroke="#c8d8e8" stroke-width="0.8" opacity="0.6"/>
+          <path d="M117 48 L120 56 L123 48Z" fill="#c8d8e8" opacity="0.4"/>
+          <line x1="156" y1="22" x2="161" y2="42" stroke="#c8d8e8" stroke-width="0.8" opacity="0.6"/>
+          <path d="M158 42 L161 50 L164 42Z" fill="#c8d8e8" opacity="0.4"/>
+          <ellipse cx="120" cy="138" rx="80" ry="22" fill="#f5f0ea"/>
+          <path d="M40 138 Q40 158 120 164 Q200 158 200 138" fill="#f9f5f0" opacity="0.6"/>
+          <rect x="117" y="98" width="5" height="42" fill="#6a5030"/>
+          <ellipse cx="119" cy="90" rx="28" ry="22" fill="#e8d8c4" opacity="0.9"/>
+          <ellipse cx="104" cy="97" rx="18" ry="13" fill="#f0e4d4" opacity="0.8"/>
+          <ellipse cx="134" cy="95" rx="16" ry="12" fill="#f0e4d4" opacity="0.8"/>
+          <ellipse cx="119" cy="80" rx="12" ry="10" fill="#fff8f0" opacity="0.9"/>
+          <rect x="58" y="126" width="2.5" height="13" fill="#f5f0e0"/>
+          <ellipse cx="59" cy="125" rx="2" ry="2.5" fill="#e8c060" opacity="0.85"/>
+          <rect x="180" y="126" width="2.5" height="13" fill="#f5f0e0"/>
+          <rect x="28" y="150" width="30" height="26" rx="2" fill="#2a2010" opacity="0.9"/>
+          <line x1="33" y1="150" x2="53" y2="176" stroke="#4a3820" stroke-width="1.5" opacity="0.7"/>
+          <line x1="53" y1="150" x2="33" y2="176" stroke="#4a3820" stroke-width="1.5" opacity="0.7"/>
+          <path d="M32 152 Q43 147 54 152" fill="none" stroke="#c4976a" stroke-width="1.5" opacity="0.8"/>
+          <rect x="182" y="150" width="30" height="26" rx="2" fill="#2a2010" opacity="0.9"/>
+          <line x1="187" y1="150" x2="207" y2="176" stroke="#4a3820" stroke-width="1.5" opacity="0.7"/>
+          <line x1="207" y1="150" x2="187" y2="176" stroke="#4a3820" stroke-width="1.5" opacity="0.7"/>
+          <path d="M186 152 Q197 147 208 152" fill="none" stroke="#c4976a" stroke-width="1.5" opacity="0.8"/>
+          <rect width="240" height="190" fill="#000" opacity="0.12"/>
+          <rect x="14" y="14" width="88" height="22" rx="2" fill="#2a2840" opacity="0.9"/>
+          <text x="58" y="29" text-anchor="middle" font-size="10" fill="#d4c080" font-family="sans-serif">Европейский</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" style="background:#faf8f5;padding:72px 0;border-top:0.5px solid #e8e0d4;">
+  <div class="sec" style="padding:0 2rem;">
+    <div class="about-wrap">
+      <div class="about-ill">
+        <svg viewBox="0 0 420 340" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="340" fill="#1e1408"/>
+          <path d="M50 0 L50 280 Q50 340 110 340 Q170 330 190 280 L190 0Z" fill="#5a1a2a" opacity="0.38"/>
+          <path d="M50 0 L50 280" stroke="#c4976a" stroke-width="1.5" opacity="0.5"/>
+          <path d="M190 0 L190 280" stroke="#c4976a" stroke-width="1.5" opacity="0.5"/>
+          <path d="M230 0 L230 280 Q230 340 290 340 Q350 330 370 280 L370 0Z" fill="#1a2a5a" opacity="0.3"/>
+          <path d="M230 0 L230 280" stroke="#c4976a" stroke-width="1.5" opacity="0.5"/>
+          <path d="M370 0 L370 280" stroke="#c4976a" stroke-width="1.5" opacity="0.5"/>
+          <line x1="210" y1="0" x2="210" y2="40" stroke="#c4976a" stroke-width="2" opacity="0.7"/>
+          <ellipse cx="210" cy="45" rx="60" ry="12" fill="none" stroke="#d4c080" stroke-width="1.5" opacity="0.8"/>
+          <ellipse cx="210" cy="51" rx="44" ry="9" fill="none" stroke="#d4c080" stroke-width="1" opacity="0.7"/>
+          <line x1="164" y1="45" x2="158" y2="72" stroke="#c8d8e8" stroke-width="0.9" opacity="0.55"/>
+          <path d="M155 72 L158 80 L161 72Z" fill="#c8d8e8" opacity="0.4"/>
+          <line x1="210" y1="43" x2="210" y2="78" stroke="#c8d8e8" stroke-width="0.9" opacity="0.55"/>
+          <path d="M207 78 L210 86 L213 78Z" fill="#c8d8e8" opacity="0.4"/>
+          <line x1="256" y1="45" x2="262" y2="72" stroke="#c8d8e8" stroke-width="0.9" opacity="0.55"/>
+          <path d="M259 72 L262 80 L265 72Z" fill="#c8d8e8" opacity="0.4"/>
+          <rect x="50" y="200" width="370" height="14" rx="2" fill="#3d2010"/>
+          <rect x="50" y="193" width="370" height="10" rx="1" fill="#f8f4ee"/>
+          <rect x="50" y="194" width="370" height="3" fill="#8b1a1a" opacity="0.7"/>
+          <rect x="208" y="152" width="6" height="44" fill="#5a3d22"/>
+          <path d="M198 193 Q205 206 211 208 Q217 206 224 193 Q228 181 211 178 Q194 181 198 193Z" fill="#c4976a" opacity="0.9"/>
+          <ellipse cx="211" cy="141" rx="40" ry="30" fill="#9e3a5a" opacity="0.8"/>
+          <ellipse cx="188" cy="151" rx="25" ry="19" fill="#c4617a" opacity="0.7"/>
+          <ellipse cx="234" cy="149" rx="23" ry="17" fill="#c4617a" opacity="0.7"/>
+          <ellipse cx="211" cy="128" rx="18" ry="14" fill="#f0a0b8" opacity="0.8"/>
+          <rect x="60" y="215" width="28" height="38" rx="2" fill="#2a1808"/>
+          <rect x="60" y="207" width="28" height="11" rx="1" fill="#3a2510"/>
+          <path d="M65 210 L74 207 L83 210" fill="#c4976a" opacity="0.5"/>
+          <rect x="332" y="215" width="28" height="38" rx="2" fill="#2a1808"/>
+          <rect x="150" y="215" width="28" height="38" rx="2" fill="#2a1808"/>
+          <rect x="240" y="215" width="28" height="38" rx="2" fill="#2a1808"/>
+          <rect width="420" height="340" fill="#000" opacity="0.25"/>
+          <rect x="0" y="290" width="420" height="50" fill="#000" opacity="0.6"/>
+          <text x="210" y="312" text-anchor="middle" font-size="13" fill="#c4976a" font-family="Georgia,serif" letter-spacing="2">ТОЙ &amp; ТОЙ</text>
+          <text x="210" y="330" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.45)" font-family="sans-serif" letter-spacing="1">Творим. Оформляем. Вдохновляем.</text>
+        </svg>
+      </div>
+      <div class="about-text">
+        <div class="about-tagline" id="ab-lbl">О нас</div>
+        <h2 class="about-title" id="ab-ttl">Мы не просто оформляем —<br>мы создаём атмосферу</h2>
+        <p class="about-body" id="ab-body">Той&Той — это команда, где каждая свадьба рождается из идеи. Мы работаем на стыке традиции и современного вкуса: казахский орнамент рядом с минималистичной аркой, живые цветы вместо шаблонного декора, детали, которые замечают гости.<br><br>Мы не берёмся за всё подряд — мы вникаем в характер каждой пары и создаём то, что отражает именно вас. Ни одна наша работа не повторяет другую.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="stat-num">200+</div><div class="stat-label" id="st1l">свадеб</div></div>
+          <div class="stat"><div class="stat-num">7</div><div class="stat-label" id="st2l">городов КЗ</div></div>
+          <div class="stat"><div class="stat-num">4</div><div class="stat-label" id="st3l">стиля оформления</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div id="reviews" style="background:#fff;padding:72px 0;border-top:0.5px solid #e8e0d4;">
+  <div class="sec" style="padding:0 2rem;">
+    <div class="sec-head">
+      <div class="sec-label" id="rv-lbl">Отзывы</div>
+      <h2 class="sec-title" id="rv-ttl">Говорят наши клиенты</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«Той&Той превзошли все наши ожидания. Казахский зал был оформлен так, что у гостей буквально перехватывало дыхание — каждая деталь продумана, ни одного лишнего элемента. Чувствовалась настоящая любовь к делу.»</p>
+        <div class="rev-author">Айгерим и Нурлан</div>
+        <div class="rev-date">05 июня 2024</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«Хотели европейский стиль, но с казахской душой. Команда поняла нас с первой встречи. Декор, цветы, свет — всё было именно таким, как мы представляли. Координатор была рядом весь день, ни одного сбоя.»</p>
+        <div class="rev-author">Малика и Данияр</div>
+        <div class="rev-date">22 августа 2024</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«Выбрали минималистичный стиль — боялись, что выйдет холодно. Вышло тепло и очень стильно. Гости до сих пор спрашивают, кто делал оформление. Рекомендуем без оговорок.»</p>
+        <div class="rev-author">Зарина и Алибек</div>
+        <div class="rev-date">13 февраля 2025</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«Boho под открытым небом — наша мечта. Той&Той сделали её реальностью. Арка из живых цветов, fairy lights, сено — всё органично, ни капли пластика. Фотографии получились невероятные.»</p>
+        <div class="rev-author">Камила и Расул</div>
+        <div class="rev-date">21 мая 2025</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«Работали с командой в Алматы. Очень профессиональный подход — от первого звонка до последнего танца. Декор был лучше, чем на референсных фото, которые мы показывали. Спасибо огромное!»</p>
+        <div class="rev-author">Диана и Максат</div>
+        <div class="rev-date">08 июля 2025</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«350 гостей, два стиля в одном зале — казахский президиум и европейские столы. Думали, что это невозможно совместить красиво. Той&Той доказали обратное. Мы влюблены в результат.»</p>
+        <div class="rev-author">Асель и Бауыржан</div>
+        <div class="rev-date">03 октября 2025</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«Планировали свадьбу за три месяца — казалось, это мало. Команда взяла всё в свои руки и ни разу не дала повода для волнений. В день торжества мы просто наслаждались, зная, что всё под контролем.»</p>
+        <div class="rev-author">Жанна и Серик</div>
+        <div class="rev-date">19 мая 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div id="contact" class="form-sec">
+  <div class="form-inner">
+    <div class="sec-label" style="text-align:center;margin-bottom:0.4rem;" id="fc-lbl">Консультация</div>
+    <h2 class="form-title" id="fc-ttl">Начните планировать</h2>
+    <p class="form-sub" id="fc-sub">Оставьте заявку — свяжемся в течение 2 часов</p>
+    <div class="f-row">
+      <div class="f-grp"><label class="f-lbl">Ваше имя</label><input type="text" class="f-inp" placeholder="Алия"/></div>
+      <div class="f-grp"><label class="f-lbl">Телефон</label><input type="tel" class="f-inp" placeholder="+7 (___) ___-__-__"/></div>
+    </div>
+    <div class="f-row">
+      <div class="f-grp"><label class="f-lbl">Дата свадьбы</label><input type="date" class="f-inp"/></div>
+      <div class="f-grp"><label class="f-lbl">Количество гостей</label><input type="number" class="f-inp" placeholder="150"/></div>
+    </div>
+    <div class="f-grp">
+      <label class="f-lbl">Стиль оформления</label>
+      <select class="f-inp">
+        <option>Выберите стиль...</option>
+        <option>Казахский национальный</option>
+        <option>Европейская классика</option>
+        <option>Минимализм / Modern</option>
+        <option>Boho / Природный</option>
+        <option>Смешанный</option>
+      </select>
+    </div>
+    <div class="f-grp">
+      <label class="f-lbl">Город</label>
+      <select class="f-inp">
+        <option>Выберите город...</option>
+        <option>Астана</option>
+        <option>Алматы</option>
+        <option>Шымкент</option>
+        <option>Атырау</option>
+        <option>Другой</option>
+      </select>
+    </div>
+    <button class="f-btn" onclick="alert('Спасибо! Мы свяжемся с вами в течение 2 часов.\n\nWhatsApp: +7 771 298 08 89')">Отправить заявку →</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Той&Той</div>
+      <div class="footer-text">Организация и оформление свадеб по всему Казахстану. Казахский стиль, европейская классика, минимализм, boho.</div>
+    </div>
+    <div>
+      <div class="footer-head">РАЗДЕЛЫ</div>
+      <ul class="footer-links">
+        <li><a href="#styles">Стили</a></li>
+        <li><a href="#locations">Локации</a></li>
+        <li><a href="#packages">Цены</a></li>
+        <li><a href="#portfolio">Портфолио</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-head">КОНТАКТЫ</div>
+      <ul class="footer-links">
+        <li><a href="tel:+77712980889">+7 771 298 08 89</a></li>
+        <li><a href="https://wa.me/77712980889" target="_blank">WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/toiandtoi.kz/" target="_blank">Instagram</a></li>
+        <li><a href="mailto:TOIandTOI@proton.me">TOIandTOI@proton.me</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-head">ГОРОДА</div>
+      <ul class="footer-links">
+        <li><a href="#">Астана</a></li>
+        <li><a href="#">Алматы</a></li>
+        <li><a href="#">Шымкент</a></li>
+        <li><a href="#">Атырау</a></li>
+        <li><a href="#">Другие города</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024–2026 Той&Той. Все права защищены.</div>
+</footer>
+
+<script>
+const T = {
+  ru: {
+    'h-badge':'Организация свадеб по всему Казахстану',
+    'h-title':'Ваш день —<br><em>вне времени</em>',
+    'h-sub':'Казахский стиль · Европейская классика · Минимализм · Boho',
+    'h-cta':'Получить консультацию','h-port':'Смотреть портфолио',
+    'sl-lbl':'Стили оформления','sl-ttl':'Четыре направления',
+    's-kz':'Казахский национальный','s-kzd':'Орнаменты, шаңырақ, традиционные ткани, красно-золотая палитра.',
+    's-eu':'Европейская классика','s-eud':'Хрусталь, белые цветы, кросс-бэк стулья, свечи. Вневременная элегантность.',
+    's-mn':'Минимализм / Modern','s-mnd':'Нейтральная палитра, пампасная трава, тонкий декор. Чисто и современно.',
+    's-bh':'Boho / Природный','s-bhd':'Макраме, подсолнухи, лаванда, fairy lights под открытым небом.',
+    'lc-lbl':'Площадки','lc-ttl':'Рестораны и локации',
+    'l1n':'Grand Ballroom','l1c':'Астана · Алматы','l1g':'до 500 гостей','l1t':'Люкс',
+    'l2n':'Открытая терраса','l2c':'Алматы · Шымкент','l2g':'до 200 гостей','l2t':'Природа',
+    'l3n':'Камерный ресторан','l3c':'По всему Казахстану','l3g':'до 80 гостей','l3t':'Уютно',
+    'pk-lbl':'Услуги и цены','pk-ttl':'Пакеты организации',
+    'pk-note':'Цены зависят от количества гостей, локации и выбранных услуг. Итоговая стоимость рассчитывается индивидуально.',
+    'pk2-badge':'Популярный выбор',
+    'po-lbl':'Наши работы','po-ttl':'Портфолио',
+    'ab-lbl':'О нас','ab-ttl':'Мы не просто оформляем —<br>мы создаём атмосферу',
+    'ab-body':'Той&Той — это команда, где каждая свадьба рождается из идеи. Мы работаем на стыке традиции и современного вкуса: казахский орнамент рядом с минималистичной аркой, живые цветы вместо шаблонного декора, детали, которые замечают гости.<br><br>Мы не берёмся за всё подряд — мы вникаем в характер каждой пары и создаём то, что отражает именно вас. Ни одна наша работа не повторяет другую.',
+    'st1l':'свадеб','st2l':'городов КЗ','st3l':'стиля оформления',
+    'rv-lbl':'Отзывы','rv-ttl':'Говорят наши клиенты',
+    'fc-lbl':'Консультация','fc-ttl':'Начните планировать','fc-sub':'Оставьте заявку — свяжемся в течение 2 часов'
+  },
+  kz: {
+    'h-badge':'Бүкіл Қазақстан бойынша той ұйымдастыру',
+    'h-title':'Сіздің күніңіз —<br><em>мәңгі есте</em>',
+    'h-sub':'Қазақ стилі · Еуропалық классика · Минимализм · Boho',
+    'h-cta':'Кеңес алу','h-port':'Портфолионы көру',
+    'sl-lbl':'Безендіру стильдері','sl-ttl':'Төрт бағыт',
+    's-kz':'Қазақ ұлттық стилі','s-kzd':'Өрнектер, шаңырақ, дәстүрлі маталар, қызыл-алтын палитра.',
+    's-eu':'Еуропалық классика','s-eud':'Хрусталь шамдар, ақ гүлдер, крест-бэк орындықтар. Мәңгі элегантты.',
+    's-mn':'Минимализм / Modern','s-mnd':'Бейтарап палитра, пампас шөбі, нәзік безендіру. Таза және заманауи.',
+    's-bh':'Boho / Табиғи стиль','s-bhd':'Макраме, күнбағыс, лаванда, fairy lights ашық аспан астында.',
+    'lc-lbl':'Орындар','lc-ttl':'Мейрамханалар мен орындар',
+    'l1n':'Grand Ballroom','l1c':'Астана · Алматы','l1g':'500 қонаққа дейін','l1t':'Люкс',
+    'l2n':'Ашық терраса','l2c':'Алматы · Шымкент','l2g':'200 қонаққа дейін','l2t':'Табиғат',
+    'l3n':'Камералық мейрамхана','l3c':'Бүкіл Қазақстан','l3g':'80 қонаққа дейін','l3t':'Жайлы',
+    'pk-lbl':'Қызметтер мен бағалар','pk-ttl':'Ұйымдастыру пакеттері',
+    'pk-note':'Баға қонақтар санына, орынға және таңдалған қызметтерге байланысты. Жалпы құны жеке есептеледі.',
+    'pk2-badge':'Танымал таңдау',
+    'po-lbl':'Біздің жұмыстарымыз','po-ttl':'Портфолио',
+    'ab-lbl':'Біз туралы','ab-ttl':'Біз жай безендірмейміз —<br>атмосфера жасаймыз',
+    'ab-body':'Той&Той — әр той идеядан туатын команда. Біз дәстүр мен заманауи талғамның тоғысында жұмыс істейміз: қазақ өрнегі минималист аркамен жанаса тұрады, тірі гүлдер шаблон декордың орнын басады.<br><br>Біз бәрін қатарынан қабылдамаймыз — әр жұптың мінезіне терең үңілеміз.',
+    'st1l':'той','st2l':'ҚЗ қалалары','st3l':'безендіру стилі',
+    'rv-lbl':'Пікірлер','rv-ttl':'Клиенттеріміз айтады',
+    'fc-lbl':'Кеңес','fc-ttl':'Жоспарлауды бастаңыз','fc-sub':'Өтінім қалдырыңыз — 2 сағат ішінде хабарласамыз'
+  },
+  en: {
+    'h-badge':'Wedding planning across Kazakhstan',
+    'h-title':'Your day —<br><em>timeless</em>',
+    'h-sub':'Kazakh style · European classic · Minimalism · Boho',
+    'h-cta':'Get a consultation','h-port':'View portfolio',
+    'sl-lbl':'Décor styles','sl-ttl':'Four directions',
+    's-kz':'Kazakh national','s-kzd':'Ornaments, shanyrak, traditional textiles, red-gold palette.',
+    's-eu':'European classic','s-eud':'Crystal chandeliers, white flowers, cross-back chairs, candles.',
+    's-mn':'Minimalism / Modern','s-mnd':'Neutral palette, pampas grass, subtle décor. Clean and contemporary.',
+    's-bh':'Boho / Natural','s-bhd':'Macramé, sunflowers, lavender, fairy lights under the open sky.',
+    'lc-lbl':'Venues','lc-ttl':'Restaurants & venues',
+    'l1n':'Grand Ballroom','l1c':'Astana · Almaty','l1g':'up to 500 guests','l1t':'Luxury',
+    'l2n':'Open terrace','l2c':'Almaty · Shymkent','l2g':'up to 200 guests','l2t':'Nature',
+    'l3n':'Intimate restaurant','l3c':'All Kazakhstan','l3g':'up to 80 guests','l3t':'Cozy',
+    'pk-lbl':'Services & pricing','pk-ttl':'Planning packages',
+    'pk-note':'Pricing depends on guest count, venue, and services selected. Final cost is calculated individually.',
+    'pk2-badge':'Most popular',
+    'po-lbl':'Our work','po-ttl':'Portfolio',
+    'ab-lbl':'About us','ab-ttl':'We don\'t just decorate —<br>we create atmosphere',
+    'ab-body':'Toy&Toy is a team where every wedding begins as an idea. We work at the intersection of tradition and modern taste: Kazakh ornament alongside a minimalist arch, live flowers instead of template décor, details that guests notice.<br><br>We don\'t take on everything — we immerse ourselves in each couple\'s character.',
+    'st1l':'weddings','st2l':'KZ cities','st3l':'décor styles',
+    'rv-lbl':'Reviews','rv-ttl':'What our clients say',
+    'fc-lbl':'Consultation','fc-ttl':'Start planning','fc-sub':'Submit a request — we\'ll reach out within 2 hours'
+  }
+};
+function setLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  const t = T[lang];
+  Object.entries(t).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = val;
+  });
+}
+</script>
+</body>
+</html>
